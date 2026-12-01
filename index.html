@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My ToDo</title>
+  <link rel="stylesheet" href="style.css">
+</head>  
+<body>
+  <div class="container">
+
+  <h1>My ToDo</h1>
+
+  <input id="taskInput" type="text">
+  <input id="taskDate" type="date">
+  <button id="addButton">追加</button>
+ <div>
+  <button id="allButton">すべて</button>
+  <button id="incompleteButton">未完了</button>
+  <button id="completedButton">完了済み</button>
+  <button id="sortSoonButton">期限が近い順</button>
+  <button id="sortLateButton">期限が遠い順</button>
+  <p id="taskCount">タスク件数</p>
+ </div> 
+
+  <ul id="taskList"></ul>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>

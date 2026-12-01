@@ -1,0 +1,125 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f4f8;
+  margin: 0;
+  padding: 30px;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background-color: #3498db;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#taskList {
+  padding: 0;
+  margin-top: 25px;
+}
+
+#taskList li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+#taskInput {
+  width: 45%;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+#taskDate {
+  font-size:  15px;
+}
+
+#addButton {
+  background-color: #27ae60;
+  font-weight: bold;
+  padding: 11px 20px;
+}
+
+#addButton:hover {
+  background-color: #219250;
+}
+
+#allButton,
+#incompleteButton,
+#completedButton,
+#sortSoonButton,
+#sortLateButton {
+  font-size: 14px;
+  padding: 9px 12px;
+  margin: 3px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 15px;
+    margin: 15px auto;
+  }
+
+  #taskInput {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  taskDate {
+    max-width: 65%;
+  }
+
+  button {
+    margin: 3px;
+  }
+
+  #taskList li {
+    gap: 6px;
+  }
+}
+
+#taskCount {
+  font-size: 15px;
+  font-weight: bold;
+  color: #555;
+  background-color: #b3d9ff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
