@@ -1,4 +1,5 @@
 const taskInput = document.getElementById("taskInput");
+const searchInput = document.getElementById("searchInput");
 const taskDate = document.getElementById("taskDate");
 const addButtonElement = document.getElementById("addButton");
 const taskList = document.getElementById("taskList");
@@ -47,6 +48,10 @@ function saveTasks() {
   localStorage.setItem("tasks",JSON.stringify(tasks));
   updateTaskCount();
 }
+
+searchInput.addEventListener("input", function () {
+  filterTasks();
+});
 
 // 期限によって色を変える
 function updateTaskColor(li) {
@@ -131,6 +136,7 @@ function addTask(taskText, completed = false, deadline = "") {
      updateTaskColor(li);
 
     saveTasks();
+    filterTasks();
   });
   
   li.insertBefore(checkbox,li.firstChild);
@@ -178,6 +184,7 @@ function addTask(taskText, completed = false, deadline = "") {
     updateRemainingDays();
 
     saveTasks();
+    filterTasks();
   });
 
   li.appendChild(editButton);
@@ -197,6 +204,7 @@ addButtonElement.addEventListener("click", function () {
 
   addTask(taskText, false, taskDeadline);
   saveTasks();
+  filterTasks();
  
   taskInput.value = "";
 });
@@ -211,19 +219,29 @@ savedTasks.forEach(function (task) {
 updateTaskCount();
 
 function filterTasks() {
-  const tasks = document.querySelectorAll("#taskList li");
+  const keyword = searchInput.value.toLowerCase();
+  const tasks = document.querySelectorAll("#taskList li")
 
   tasks.forEach(function (li) {
+    const taskText = li.dataset.taskText.toLowerCase();
     const checkbox = li.querySelector("input[type='checkbox']");
 
+    const matchesSearch = taskText.includes(keyword);
+
+    let matchesFilter = false;
+
     if (currentFilter === "all") {
-      li.style.display = "list-item";
+      matchesFilter = true;
     } else if (currentFilter === "incomplete") {
-      li.style.display = checkbox.checked ? "none" : "list-item"; 
+      matchesFilter = !checkbox.checked; 
     } else if (currentFilter === "completed") {
-      li.style.display = checkbox.checked ? "list-item" : "none";
+      matchesFilter = checkbox.checked;
     }
+
+    li.style.display = 
+     matchesSearch && matchesFilter ? "list-item" : "none";
   });
+}  
 
 allButton.addEventListener("click",function () {
   currentFilter = "all";
@@ -277,4 +295,3 @@ function sortTasks(order) {
     sortTasks("late");
   });
 
-}
